@@ -15,6 +15,7 @@ This guide is intended for users working with the R interface of the
 package and is not required for those using only the Shiny GUI.
 
 ``` r
+
 library(erahumed)
 ```
 
@@ -26,6 +27,7 @@ The main interface for running simulations in
 function:
 
 ``` r
+
 sim <- erahumed_simulation()
 #> Initializing inputs
 #> Computing hydrology: lake
@@ -60,6 +62,7 @@ These can be customized via the arguments of
 For instance:
 
 ``` r
+
 sim2 <- erahumed_simulation(foc_ss = 0.20, foc_sed = 0.07)
 #> Initializing inputs
 #> Computing hydrology: lake
@@ -85,6 +88,7 @@ runs a simulation with modified environmental parameters (fraction of
 organic content in suspended solid and sediment), while:
 
 ``` r
+
 sim3 <- erahumed_simulation(date_start = "2019-01-01", date_end = "2019-12-31")
 #> Initializing inputs
 #> Computing hydrology: lake
@@ -148,6 +152,7 @@ We highlight a few special parameters:
 Simulation results are extracted as follows:
 
 ``` r
+
 lake_hydrology_df <- get_results(sim, component = "hydrology", element = "lake")
 cluster_hydrology_df <- get_results(sim, component = "hydrology", element = "cluster")
 cluster_exposure_df <- get_results(sim, component = "exposure", element = "cluster")
@@ -156,6 +161,7 @@ cluster_exposure_df <- get_results(sim, component = "exposure", element = "clust
 These are provided in the form of `data.frame`s, for instance:
 
 ``` r
+
 head(cluster_hydrology_df)
 #>         date                element_id   area_m2 is_tancat outflow_m3
 #> 1 2023-01-01 02_Carrera_del_Saler0-2_0 114881.78      TRUE      0.000
@@ -179,6 +185,7 @@ levels for the whole set of rice field clusters, using `dplyr` and
 `ggplot2`:
 
 ``` r
+
 library(dplyr)
 library(ggplot2)
 

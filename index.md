@@ -8,6 +8,16 @@ risk in the Albufera Natural Park (València, Spain). It integrates
 models that simulate water flows, contaminant transport, and biological
 effects across the park’s interconnected water bodies.
 
+The ERAHUMED model, including its calibration and validation against
+monitoring data as well as application case studies, is described in
+[Gherardi, Amador & Rico
+(2026)](https://doi.org/10.1093/inteam/vjag139):
+
+> Gherardi, V., Amador, P., & Rico, A. (2026). ERAHUMED: An integrated
+> modelling platform for the landscape-level ecological risk assessment
+> of pesticides used in rice-farming systems. *Integrated Environmental
+> Assessment and Management*. <https://doi.org/10.1093/inteam/vjag139>
+
 With [erahumed](https://github.com/erahumed/erahumed), users can:
 
 - **Configure simulations** – Define landscape, chemical, and management
@@ -47,6 +57,7 @@ You can install the latest release of
 the following command in R:
 
 ``` r
+
 install.packages("remotes")  # If necessary
 remotes::install_github("erahumed/erahumed")
 ```
@@ -63,6 +74,7 @@ To install a particular version of
 [erahumed](https://github.com/erahumed/erahumed), use:
 
 ``` r
+
 remotes::install_github("erahumed/erahumed", ref = "vX.Y.Z")
 ```
 
@@ -76,6 +88,7 @@ The graphical interface to the ERAHUMED DSS can be accessed through the
 following R command:
 
 ``` r
+
 erahumed::launch_dss()
 ```
 
@@ -85,6 +98,7 @@ can explore simulation outputs in a user-friendly manner.
 ### Example 2: Command-line interface to simulations
 
 ``` r
+
 library(erahumed)
 ```
 
@@ -96,6 +110,7 @@ vignette](https://erahumed.github.io/erahumed/articles/erahumed-workflow.html).
 Simulations are run via:
 
 ``` r
+
 simulation <- erahumed_simulation()
 #> Initializing inputs
 #> Computing hydrology: lake
@@ -114,6 +129,7 @@ where simulation inputs can be customized through the arguments of
 Results can be inspected through:
 
 ``` r
+
 get_results(simulation, 
             component = "exposure",  # either "hydrology", "exposure", or "risk"  
             element = "lake"         # either "lake", "ditch", or "cluster"

@@ -583,7 +583,7 @@ below.
 #### Dependencies
 
 - New soft (Suggests) dependencies: [gt](https://gt.rstudio.com) and
-  [kableExtra](http://haozhu233.github.io/kableExtra/).
+  [kableExtra](https://haozhu233.github.io/kableExtra/).
 
 ## erahumed 0.16.2
 

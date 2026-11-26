@@ -17,6 +17,7 @@ manual](https://erahumed.github.io/erahumed-book/chapters/rfms.html).
 Here we focus on *practical usage* within R.
 
 ``` r
+
 library(erahumed)
 ```
 
@@ -35,6 +36,7 @@ and
 For instance:
 
 ``` r
+
 clearfield()
 #> <Rice Field Management System>
 #>   Name               :  Clearfield 
@@ -50,6 +52,7 @@ To get a slightly more detailed view of this object, we can use the
 prints the list of scheduled chemical applications for this RFMS:
 
 ``` r
+
 summary(clearfield())
 #> <Rice Field Management System>
 #>   Name               :  Clearfield 
@@ -74,6 +77,7 @@ encoded in the *RFMS map*. The default map applied by
 through:
 
 ``` r
+
 default_rfms_map()
 #> <Rice-Field Management System Map>
 #>   Clusters         : 552 
@@ -84,6 +88,7 @@ To delve under the hoods of this map, we can again use
 [`summary()`](https://rdrr.io/r/base/summary.html):
 
 ``` r
+
 summary(default_rfms_map())
 #> <Rice-Field Management System Map Summary>
 #>   Total clusters        : 552 
@@ -108,6 +113,7 @@ and
 The properties of these are inspected in the usual way, *e.g.*:
 
 ``` r
+
 acetamiprid()
 #> <erahumed_chemical>
 #> Name:        Acetamiprid 
@@ -136,6 +142,7 @@ New chemicals can be created with the
 function, for example:
 
 ``` r
+
 chemical(display_name = "X", tmoa_id = "Y")
 #> <erahumed_chemical>
 #> Name:        X 
@@ -165,6 +172,7 @@ properties of “X”, specify additional arguments in
 For instance:
 
 ``` r
+
 chemical(display_name = "X", tmoa_id = "Y", MW = 100)
 #> <erahumed_chemical>
 #> Name:        X 
@@ -187,7 +195,7 @@ chemical(display_name = "X", tmoa_id = "Y", MW = 100)
 ```
 
 sets the molecular weight of “X” to
-$100\,\text{g} \cdot \text{mol}^{- 1}$.For a full list of available
+$`100\,\text{g}\cdot \text{mol}^{-1}`$.For a full list of available
 chemical parameters, see
 [`?chemical`](https://erahumed.github.io/erahumed/reference/chemical.md)
 or the relevant sections in the user manual (for example,
@@ -197,6 +205,7 @@ Note that to store the object in the current R session, you need to
 assign it, for example:
 
 ``` r
+
 chem_x <- chemical(display_name = "X", tmoa_id = "Y", MW = 100)
 ```
 
@@ -213,6 +222,7 @@ compound “X”, we would proceed as follows.
 We first initialize the new RFMS, which we will call “Z”:
 
 ``` r
+
 rfms_z <- new_rfms(sowing_yday = 120, display_name = "Z")
 ```
 
@@ -225,6 +235,7 @@ year). The full list of customizable parameters can be found in
 Subsequently, we schedule chemical applications:
 
 ``` r
+
 rfms_z <- rfms_z |> schedule_application(chemical = chem_x, 
                                          seed_day = 30,
                                          amount_kg_ha = 1,
@@ -237,6 +248,7 @@ the `chem_x` created above. This can also be any built-in chemical
 definition, for example:
 
 ``` r
+
 rfms_z <- rfms_z |> schedule_application(chemical = difenoconazole(), 
                                          seed_day = 80,
                                          amount_kg_ha = 0.5,
@@ -255,6 +267,7 @@ manual](https://erahumed.github.io/erahumed-book/chapters/exposure.html#mass-inc
 We can inspect our current definition of `rfms_z` as follows:
 
 ``` r
+
 summary(rfms_z)
 #> <Rice Field Management System>
 #>   Name               :  Z 
@@ -275,6 +288,7 @@ fact, we can also use
 to create a modified version of the pre-defined RFMS. For instance:
 
 ``` r
+
 clearfield_bis <- clearfield() |> schedule_application(chemical = chem_x,
                                                        seed_day = 10,
                                                        amount_kg_ha = 1,
@@ -298,6 +312,7 @@ First, initialize the map by choosing a default RFMS, which can be any
 valid RFMS object:
 
 ``` r
+
 m <- new_rfms_map(default_rfms = rfms_z)
 ```
 
@@ -306,6 +321,7 @@ Then allocate portions of the surface to other RFMSs using
 for example:
 
 ``` r
+
 m <- m |> allocate_surface(system = clearfield(), target_fraction = 0.3)
 ```
 
@@ -313,6 +329,7 @@ In this example, the resulting RFMS map will be 30% Clearfield and 70%
 our custom RFMS “Z”:
 
 ``` r
+
 summary(m)
 #> <Rice-Field Management System Map Summary>
 #>   Total clusters        : 552 
@@ -336,6 +353,7 @@ Proceeding bottom-up, we begin by defining the substances to be applied
 to rice fields:
 
 ``` r
+
 chem_1 <- chemical(display_name = "Chem 1", tmoa_id = "TMoA 1")
 chem_2 <- chemical(display_name = "Chem 2", tmoa_id = "TMoA 1")
 chem_3 <- chemical(display_name = "Chem 3", tmoa_id = "TMoA 2")
@@ -349,6 +367,7 @@ Once we have the full set of custom substances, we define our custom
 RFMSs — either starting from scratch or by extending existing ones:
 
 ``` r
+
 rfms_1 <- new_rfms() |>
   schedule_application(chem_1, seed_day = 10, amount_kg_ha = 1, type = "ground") |>
   schedule_application(chem_2, seed_day = 20, amount_kg_ha = 2, type = "ground") |>
@@ -365,6 +384,7 @@ RFMSs, thanks to their incremental nature.
 Once the RFMSs are set up, we allocate them in a new RFMS map:
 
 ``` r
+
 map <- new_rfms_map(default_rfms = rfms_1) |>
   allocate_surface(bomba_bis, target_fraction = 0.2)
 ```
@@ -378,6 +398,7 @@ argument of
 [`erahumed_simulation()`](https://erahumed.github.io/erahumed/reference/erahumed_simulation.md):
 
 ``` r
+
 sim <- erahumed_simulation(rfms_map = map)
 #> Initializing inputs
 #> Computing hydrology: lake
