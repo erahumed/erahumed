@@ -11,6 +11,7 @@ developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.re
 [![R-CMD-check](https://github.com/erahumed/erahumed/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/erahumed/erahumed/actions/workflows/R-CMD-check.yaml)
 [![codecov](https://codecov.io/gh/erahumed/erahumed/graph/badge.svg?token=72POLBUEUR)](https://codecov.io/gh/erahumed/erahumed)
 [![Website](https://img.shields.io/badge/Website-here-blue)](https://erahumed.github.io/erahumed/)
+[![DOI](https://img.shields.io/badge/DOI-10.1093%2Finteam%2Fvjag139-blue)](https://doi.org/10.1093/inteam/vjag139)
 
 <!-- badges: end -->
 
@@ -20,6 +21,16 @@ framework for assessing hydrology, pesticide exposure, and ecological
 risk in the Albufera Natural Park (València, Spain). It integrates
 models that simulate water flows, contaminant transport, and biological
 effects across the park’s interconnected water bodies.
+
+The ERAHUMED model, including its calibration and validation against
+monitoring data as well as application case studies, is described in
+[Gherardi, Amador & Rico
+(2026)](https://doi.org/10.1093/inteam/vjag139):
+
+> Gherardi, V., Amador, P., & Rico, A. (2026). ERAHUMED: An integrated
+> modelling platform for the landscape-level ecological risk assessment
+> of pesticides used in rice-farming systems. *Integrated Environmental
+> Assessment and Management*. <https://doi.org/10.1093/inteam/vjag139>
 
 With `{erahumed}`, users can:
 
